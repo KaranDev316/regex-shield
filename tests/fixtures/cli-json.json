@@ -28,9 +28,17 @@
     "name": "an invalid pattern alone",
     "args": ["(a"],
     "exit": 2,
-    "safe": true,
+    "safe": false,
     "results": [],
     "parseErrors": [0]
+  },
+  {
+    "name": "an invalid pattern next to a safe one",
+    "args": ["^a$", "(a"],
+    "exit": 2,
+    "safe": false,
+    "results": [{ "index": 0, "pattern": "^a$", "risk": "safe", "findings": [] }],
+    "parseErrors": [1]
   },
   {
     "name": "an invalid pattern between a safe and a dangerous one",
